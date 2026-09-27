@@ -14,6 +14,7 @@
 ### Fixed
 
 - `project migrate` 补齐 `v0.3.9-beta.1` 项目中已有且首行受管的 `modeler/independent_option.go` 兼容资产，使其可从 logrus 签名迁移到 `pkg v0.5.0` 所需的 slog 签名，不再产生 `unmapped_managed_file` conflict。`v0.3.8` 写集保持不变，且缺失该文件时仍不会创建。
+- 修复 `pkg/admin` 外部登录（LDAP 首次登录、OIDC/OAuth 系、微信）建档用户未加入「待分配部门」的问题：三条建档路径在同一事务内补建 PRIMARY 部门成员关系；`CreateDatabaseInitialize` 幂等地为没有任何部门归属的存量非删除用户补建该关系（admin 种子用户与已有归属的用户不受影响）；待分配部门未初始化时记录告警并跳过，不阻断登录建档。同时修复微信建档事务 Commit 错误被忽略的问题。
 
 ## [0.5.1] - 2026-09-17
 
